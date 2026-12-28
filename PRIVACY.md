@@ -1,8 +1,8 @@
 # Privacy note
 
-Version of 28 December 2026. Covers the Process Potential plugin, made by Navigator's Log.
+Version of 28 December 2026. Covers both Process Potential plugins, the guide and the full kit, made by Navigator's Log.
 
-**What we collect:** nothing. The plugin has no account, tracking or analytics. It doesn't send your photos, chats or files to Navigator's Log, and we can't see them. GitHub shows us totals, such as how many times this page was visited.
+**What we collect:** nothing. The plugin has no account, tracking or analytics. It doesn't send your photos, chats or files to Navigator's Log, and we can't see them. Anthropic and GitHub show us totals, such as how many people installed a listed plugin or visited its page.
 
 **What goes to Claude:** what you type, photograph or attach goes to Anthropic through your own Claude account. Anthropic's privacy policy and your settings decide how long it's kept and whether it helps train models. You can check this in Claude under Settings, then Privacy.
 
