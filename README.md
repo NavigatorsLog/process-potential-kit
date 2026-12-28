@@ -22,12 +22,16 @@ You need code execution turned on (Settings, then Capabilities).
 
 **On claude.ai or in the desktop app:** open Customize, then Plugins. Choose Add, then Add marketplace, and enter `NavigatorsLog/process-potential-kit`. Then install Process Potential Kit from the list. It's saved to your account, so it also works in your chats on your phone.
 
+**Then start a brand-new chat.** A chat that was already open, or one opened in the first few minutes, may not have the kit yet. Just tell Claude what you want to make, in your own words. You don't need a command. If Claude says `/process-potential` isn't installed, wait a few minutes and start another new chat.
+
 **In Claude Code:**
 
 ```
 /plugin marketplace add NavigatorsLog/process-potential-kit
 /plugin install process-potential-kit@navigators-log
 ```
+
+Then run `/reload-plugins`, or start a new session.
 
 This kit contains Python scripts, and it isn't in Claude's plugin directory. Anthropic hasn't reviewed it. Every script is readable here, so look before you install, as with anything you add from GitHub. On a work account, an owner may need to allow it.
 
