@@ -1,0 +1,17 @@
+thing: Alcove plant shelf
+units: in
+size alcove = 41 measured +/- 0.25 ; tape, at the back wall
+size walkway = 9 chosen ; people brush past it
+size board long = alcove - 0.25
+size board deep = 7.25 guess 7..9
+size board thick = 0.75 guess
+size bracket out = 6 guess
+size bracket down = 8 guess
+size bracket wide = 1 guess
+size pots = 60 guess 45..80 ; six pots, watered, not weighed yet
+part shelf board: board long x board deep x board thick at 0, 0, bracket down
+part bracket left: bracket wide x bracket out x bracket down at 8, board deep - bracket out, 0
+part bracket right: bracket wide x bracket out x bracket down at board long - 8 - bracket wide, board deep - bracket out, 0
+check it stays clear of the walkway: board deep <= walkway
+check the bracket reaches no further than the board: bracket out <= board deep
+note danger falling: full pots are heavy. Try the shelf with something heavier than the pots before any go up

@@ -1,0 +1,63 @@
+{"title": "Tea timer from the kitchen drawer", "look": "bench",
+ "looks": {
+  "jam jar": {"shape": "tube", "clear": true, "floor": true, "wall": 3},
+  "wood block": {"shape": "box"},
+  "cotton reel": {"shape": "pieces", "pieces": [{"shape": "cylinder", "axis": "y", "at": [0, 0, 0], "size": [1, 0.15, 1]}, {"shape": "cylinder", "axis": "y", "at": [0.2, 0.1, 0.2], "size": [0.6, 0.8, 0.6]}, {"shape": "cylinder", "axis": "y", "at": [0, 0.85, 0], "size": [1, 0.15, 1]}]},
+  "steel washer": {"shape": "ring"},
+  "tea light tin": {"shape": "tube", "floor": true, "wall": 1},
+  "clothespin": {"color": "#d8b07a"},
+  "mug": {"shape": "tube", "floor": true, "wall": 4, "color": "#8fb3c4"}},
+ "ideas": [
+  {"name": "The seesaw", "say": "Pull the stopper and sand runs out of a tin on one side. When that side gets light, the washers win and the tea bag lifts out.",
+   "risk": "The weights are close, and a tea bag weighs almost nothing under water. The reel may also stick.",
+   "try": "Put the stopper in the tin and fill it with sand. Does any leak in a minute? Then balance the ruler on a pencil with the tin and the washers on it. Do the washers win only once the tin is empty?",
+   "warn": ["Hot water: set it up beside an empty mug first."],
+   "use": {
+    "rest": "The stopper keeps the sand in. The full tin is the heavy side, so the hold string ties the other end down to the block. That keeps the arm level.",
+    "start": "Pull the stopper straight up by its loop.",
+    "run": "Sand falls on the table between the mug and the base. The rubber band and the wire keep the arm on the reel.",
+    "end": "The washers win, the string goes slack, and the end of the ruler lands on the catch block. The tea bag hangs above the tea.",
+    "reset": "Hold the arm level, push the stopper in, then pour the sand back."},
+   "flows": [
+    {"name": "Full tin pulls down", "kind": "gravity", "path": ["sand cup", [-84, 0, 120]], "until": "Pull the stopper", "from": "the weight of the sand", "say": "This side is heavier, so it pulls the string at the other end tight.", "off": "nothing: the sand is running out, so this pull fades"},
+    {"name": "Sand falls", "kind": "grains", "path": [[-80, -15.5, 166], [-80, -15.5, 2]], "after": "Pull the stopper", "until": "Lift the tea bag", "from": "its own weight", "say": "It runs out of the 2 mm hole onto the table, and the tin gets lighter.", "off": "the stopper in the hole. Once the tin is empty there is nothing left to fall"},
+    {"name": "Washers pull down", "kind": "gravity", "path": ["counterweight", {"on": "counterweight", "at": [133, 0, 125]}], "during": "Lift the tea bag", "from": "the weight of two washers", "say": "They are now the heavier side, so this end sinks and the tea bag rises.", "off": "the sand, which is heavier while the tin is full"}],
+   "parts": [
+    {"use": "wood block", "name": "base", "at": [-45, -22.5, 0], "held_by": "its own weight on the table"},
+    {"use": "wood block", "name": "post", "size": [45, 45, 90], "at": [-22.5, -22.5, 45], "held_by": "two screws up through the base"},
+    {"use": "cotton reel", "name": "pivot", "size": [32, 40, 32], "at": [-16, -20, 135], "held_by": "wire through its hole, bent down both sides of the post"},
+    {"use": "wooden ruler", "name": "arm", "at": [-155, -14, 167], "held_by": "a rubber band around the reel"},
+    {"use": "steel washer", "name": "counterweight", "at": [118, -15, 170], "held_by": "string through the ruler's end hole"},
+    {"use": "steel washer", "name": "counterweight", "at": [118, -15, 172], "held_by": "string through the ruler's end hole"},
+    {"use": "tea light tin", "name": "sand cup", "at": [-103, -19, 170], "held_by": "a dab of glue, with a 2 mm hole where its front edge overhangs the ruler"},
+    {"use": "coat hanger wire", "name": "stopper", "shape": "line", "from": [-80, -15.5, 168], "to": [-80, -15.5, 212], "thick": 2, "grams": 2, "apart": true, "into": ["sand cup"], "held_by": "a snug fit in the hole, with a loop bent at the top"},
+    {"use": "wood block", "name": "catch block", "size": [45, 45, 90], "at": [115, -22.5, 0], "apart": true, "does": "Holds the string down at the start, then stops the arm when it lands", "held_by": "its own weight on the table"},
+    {"use": "cotton string", "name": "hold string", "shape": "line", "from": [150, 0, 167], "to": [150, 0, 90], "thick": 1.5, "count": 0, "color": "#f0e6d0", "tied": {"from": "arm", "to": "catch block"}, "apart": true, "does": "Holds this end down while the tin is full. Without it, the tin would drop as soon as you put the sand in. Once the arm tips, its job is done and it goes slack", "held_by": "a knot in the ruler's end hole, and tape on the block"},
+    {"use": "clothespin", "name": "bag clip", "size": [10, 14, 72], "at": [-153, -7, 65], "hangs": {"on": "arm", "at": [-148, 0, 167]}, "into": ["mug"], "held_by": "string from the end of the ruler. Its 14 g includes a wet tea bag", "grams": 14},
+    {"use": "cotton string", "name": "string", "shape": "line", "from": [-148, 0, 167], "to": [-148, 0, 137], "thick": 1.5, "color": "#f0e6d0", "tied": {"from": "arm", "to": "bag clip"}, "held_by": "a knot at each end"},
+    {"use": "mug", "name": "mug", "at": [-190, -42.5, 0], "apart": true, "held_by": "its own weight"}],
+   "moves": [
+    {"name": "Pull the stopper", "parts": ["stopper"], "slide": [0, 0, 70], "feel": "slow"},
+    {"name": "Lift the tea bag", "parts": ["arm", "counterweight", "counterweight 2", "sand cup", "pivot"], "axis": "y", "at": [0, 0, 151], "deg": 28.5, "feel": "slow"}]},
+  {"name": "The crane", "say": "A wire arm stands in a jar. You swing it over the mug, then drop the tea bag in.",
+   "risk": "The arm may droop, because the wire is thin for its length.",
+   "try": "Push one end of the wire into a lump of dough and hang a wet tea bag on the other end. Does it stay up?",
+   "warn": ["Cut wire ends are sharp: bend them over first."],
+   "use": {
+    "rest": "The sand in the jar holds the mast up. The bag hangs beside the mug.",
+    "start": "Swing the arm over the mug by hand.",
+    "run": "Lower the bag into the tea.",
+    "end": "? How should it lift the bag out when the time is up: by itself, or by hand?",
+    "reset": "Swing the arm back."},
+   "flows": [
+    {"name": "Your hand swings it", "kind": "push", "path": [[130, 0, 238], [106, 75, 238], [44, 122, 238]], "during": "Swing over the mug", "from": "a finger on the wire", "say": "The whole arm turns until the bag is over the mug.", "off": "the sand, which grips the wire"},
+    {"name": "Bag drops", "kind": "gravity", "path": ["bag clip", {"on": "bag clip", "at": [127, 0, 100]}], "during": "Drop the bag", "from": "its own weight", "say": "It sinks into the tea.", "off": "the hook, until you lower it"}],
+   "parts": [
+    {"use": "jam jar", "name": "jar base", "at": [-39, -39, 0], "held_by": "its own weight, filled with sand"},
+    {"use": "coat hanger wire", "name": "mast", "shape": "line", "from": [0, 0, 5], "to": [0, 0, 230], "thick": 2, "grams": 16, "held_by": "the sand in the jar"},
+    {"use": "coat hanger wire", "name": "jib", "shape": "line", "from": [0, 0, 230], "to": [130, 0, 230], "thick": 2, "grams": 9, "held_by": "one bend: mast and jib are the same wire", "count": 0},
+    {"use": "clothespin", "name": "bag clip", "size": [10, 14, 72], "at": [122, -7, 156], "held_by": "a hook bent in the wire"},
+    {"use": "mug", "name": "mug", "at": [0, 80, 0], "apart": true, "held_by": "its own weight"}],
+   "moves": [
+    {"name": "Swing over the mug", "parts": ["mast", "jib", "bag clip"], "axis": "z", "at": [0, 0, 0], "deg": 70},
+    {"name": "Drop the bag", "parts": ["bag clip"], "slide": [0, 0, -60], "feel": "drop", "back": true, "pause": 0.8}]}]}

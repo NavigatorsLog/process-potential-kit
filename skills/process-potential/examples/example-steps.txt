@@ -1,0 +1,11 @@
+idea: The seesaw
+title: A tea timer from one kitchen drawer
+say: Pull the stopper and sand runs out of a tin. When that side gets light, the washers win and the tea bag lifts out.
+need: dry sand, two 40 mm wood screws, 12 cm of stiff wire, a rubber band, glue, tape, a drill with a 2 mm bit, pliers
+step base, post: Drill two holes up through the base and screw the post on. Check: it stands without rocking.
+step pivot: Lay the reel across the top of the post. Run the wire through its hole and bend both ends down the post. Check: the reel spins when you flick it.
+step arm: Set the ruler on the reel so it nearly balances, and hold it there with the rubber band.
+step sand cup, stopper: Drill the 2 mm hole near the edge of the tin's bottom. Glue the tin on with its hole just past the ruler's edge. Bend a loop in the wire, push it in and add sand. Check: nothing leaks in a minute. Then pour the sand out until step 7, or this side drops.
+step counterweight, catch block, hold string: Tie the two washers near the other end. Stand the block under that end and tie the ruler to it, so the arm stops at level.
+step string, bag clip, mug: Tie the clothespin to the tea bag end. Hang a wet tea bag on it, over an empty mug. Slide the washers until the arm only just tips with the tin empty.
+step Pull the stopper, Lift the tea bag: Fill the tin, pull the stopper and let it tip. Do it ten times. Nine good lifts is a pass.

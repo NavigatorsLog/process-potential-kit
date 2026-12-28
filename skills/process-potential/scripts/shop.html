@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TITLE_HERE</title>
+<meta name="claude:search" content="A shopping page for one project, used in the store. Tap a product seen on the shelf and the 3D design, what fits and the total change. Also called a shopping list, shelf comparison or budget helper.">
+<style>FONTS_HERE</style>
+<style>
+LOOKS_HERE
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);overflow-x:clip;overflow-wrap:break-word}
+h1,h2{font-family:var(--disp);font-weight:var(--dw);line-height:1.1;margin:0;letter-spacing:-.02em}h1{font-size:26px}h2{font-size:21px}p{margin:0;max-width:62ch}
+.s{font-size:14px;color:var(--soft)}header{padding:14px 16px 10px}
+button{font:600 16px/1.25 var(--body);min-height:46px;padding:9px 14px;border:1.5px solid var(--ink);border-radius:3px;background:transparent;color:inherit;cursor:pointer;text-align:left}
+button.go{background:var(--y);border-color:var(--y);color:var(--yi)}:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+#view{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;height:min(34vh,300px);background:var(--bg);border-bottom:1px solid var(--rule)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}#hint{position:absolute;left:16px;bottom:6px;pointer-events:none}
+main{padding:0 16px 24px}section{padding:18px 0;border-bottom:1px solid var(--rule);scroll-margin-top:min(35vh,310px)}
+#fits li{display:flex;justify-content:space-between;gap:14px;padding:5px 0}#fits span:last-child{text-align:right;color:var(--soft)}#fits .bad span:last-child{color:var(--red);font-weight:600}
+ul{list-style:none;margin:8px 0 0;padding:0}
+.on{background:var(--pale);border-left:4px solid var(--y);padding:12px 14px;margin-top:10px}.top{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:18px}.top b{white-space:nowrap}
+.on p{margin-top:6px}label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer}input[type=checkbox]{width:24px;height:24px;margin:0;flex:none;accent-color:var(--y)}
+.guess{border:2px dashed currentColor;padding:0 5px}.bad{color:var(--red);font-weight:600}
+.other{display:block;width:100%;margin-top:8px;border-color:var(--rule);font-weight:400}.other .top{font-size:16px}.other .bad,.other .s{display:block;margin-top:3px}.more{margin-top:10px}
+.warn{border:2px solid var(--red);background:var(--pale);padding:10px 14px;margin:0 0 4px}.warn b{color:var(--red)}
+#bar{position:sticky;bottom:0;background:var(--ink);color:var(--bg);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:3}
+#bar strong{font-size:22px;font-family:var(--disp);display:block;line-height:1.15}#bar span{font-size:14px}#bar button{border-color:var(--bg);flex:none}
+textarea{font:16px/1.4 var(--body);width:100%;min-height:120px;padding:10px;background:var(--pale);color:inherit;border:1.5px solid var(--ink);margin-top:10px}
+@media(min-width:860px){#page{display:grid;grid-template-columns:1.2fr 1fr;align-items:start}#view{height:calc(100vh - 66px);border:0}main{max-width:600px}section{scroll-margin-top:0}}
+</style></head><body>
+<header><h1 id="title"></h1><p class="s" id="about"></p></header>
+<div id="page"><div id="view"><canvas tabindex="0" role="img" aria-label="3D picture of the design with what is chosen now. The same facts are in the text."></canvas><p id="hint" class="s">Drag to turn it</p></div>
+<main><div id="warn"></div><div id="needs"></div><section id="fits"><h2>Does it all fit the design?</h2><ul></ul></section>
+<section><p class="s" id="end"></p><textarea id="plain" hidden readonly aria-label="Your list, to copy"></textarea></section></main></div>
+<div id="bar" role="status"><div><strong id="sum"></strong><span id="left"></span></div><button id="copy">Copy my list</button></div>
+<script type="application/json" id="data">DATA_HERE</script>
+<script>
+"use strict";
+MAPCORE_HERE
+// ==== sums (shop.py runs this same piece to check the file)
+// A choice sets sizes in the project. A size that other choices for the same need give, and this one doesn't, counts as not known.
+function shopSums(D,m,picked){const change={},blank=new Set(),skipped=new Map(),cost={total:0,unread:[],guess:false};
+ for(const n of D.needs){const o=n.options.find(o=>o.name===picked[n.name]);if(!o){for(const x of n.options)for(const k in x.set)skipped.set(k,n.name);continue}Object.assign(change,o.set);
+  for(const k of new Set(n.options.flatMap(x=>Object.keys(x.set))))if(!(k in o.set))blank.add(k);
+  if(o.price==null)cost.unread.push(o.name);else{cost.total+=o.price*n.many;if(o.price_from==="guess")cost.guess=true}}
+ const J=judge(m,change),rows=[];for(const c of m.d.checks){const name=c.say.trim().toLowerCase(),r=J.checks.get(name);if(!r||m.gone.has(name))continue;const up=new Set(reach(upstream,m,name)),miss=[...blank].filter(b=>up.has(b)),none=[...new Set([...skipped].filter(([k])=>up.has(k)).map(q=>q[1]))],unit=(c.say.match(/\(([^)]+)\)\s*$/)||[])[1];
+  rows.push({name,say:c.say.replace(/\s*\([^)]+\)\s*$/,""),unit,up,room:r.room,none,state:miss.length||none.length?"unknown":r.room==null?"unknown":!r.ok?"no":r.range&&r.range.room<-1e-9||r.tol&&r.tol.room<-1e-9?"maybe":"yes",miss,who:[...new Set([...(r.range?.room<-1e-9?r.range.who:[]),...(r.tol?.room<-1e-9?r.tol.who:[])])]})}
+ return{J,rows,cost,change}}
+const inch=v=>{const n=Math.round(Math.abs(v)*16),w=Math.floor(n/16);let a=n%16,b=16;while(a&&a%2===0){a/=2;b/=2}return Math.abs(v)<1/16-1e-9?String(+Math.abs(v).toFixed(3)):[w||"",a?`${a}/${b}`:""].filter(Boolean).join(" ")};
+const Cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const long=(v,u)=>u==="mm"?`${+Math.abs(v).toFixed(1)} mm (${inch(v/25.4)} in)`:u==="cm"?`${+Math.abs(v).toFixed(1)} cm (${inch(v/2.54)} in)`:u==="in"?`${inch(v)} in`:`${+Math.abs(v).toFixed(2)} ${u}`;
+const verdict=(r,u)=>r.state==="unknown"?`can’t tell: ${r.none.length?"nothing picked for "+r.none.join(" and "):r.miss.length?r.miss.join(" and ")+" not on the label":"a size is missing"}`:r.state==="no"?`no, off by ${long(r.room,r.unit||u)}`:r.state==="maybe"?`only if ${r.who.join(" and ")} is right`:Math.abs(r.room)<1e-6?"yes, exactly":`yes, ${long(r.room,r.unit||u)} to spare`;
+// ==== end of sums
+const D=JSON.parse(document.getElementById("data").textContent),$=s=>document.querySelector(s),cv=$("canvas"),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e},btn=(x,f,c)=>{const b=el("button",x,c);b.type="button";b.onclick=f;return b};
+if(/^(gift|big|clear)$/.test(D.look))document.documentElement.dataset.look=D.look;
+const have={},calm=true,map=readMap(D.project),U=map.d.units,cash=v=>D.money+v.toFixed(2);
+ENGINE_HERE
+const choose=id=>{const n=D.needs.find(n=>n.parts.includes(id));if(n)document.getElementById("need-"+n.id)?.scrollIntoView({block:"start",behavior:"smooth"})};
+const label=()=>{};let run=0;
+TURNING_HERE
+let now=Object.fromEntries(D.needs.map(n=>[n.name,n.pick||""])),ticks={},shown={},S;
+// parts whose product doesn’t fit turn red
+function shape(){const kind={};for(const n of D.needs){const o=n.options.find(o=>o.name===now[n.name]),no=o&&bad(n,S.rows).some(r=>r.state==="no");for(const p of n.parts)kind[p]=no?{...o,color:"#d8442b"}:o||{}}
+ const list=S.J.S.boxes.map(b=>({id:b.name,name:b.name,box:b.box,at:b.box.map(q=>q[0]),size:b.box.map(q=>q[1]-q[0]),mid:b.box.map(q=>(q[0]+q[1])/2),shape:"box",clear:b.clear||undefined,made:kind[b.name]?.made||"",color:kind[b.name]?.color,...(D.draw[b.name]||{}),...(kind[b.name]?.draw||{})}));// a round part lies along its longest side unless told otherwise
+ for(const p of list)if(/^(cylinder|tube|cone)$/.test(p.shape)&&!p.axis){const k=p.size.indexOf(Math.max(...p.size)),r=p.size.filter((_,i)=>i!==k);if(Math.abs(r[0]-r[1])<.02*r[0])p.axis="xyz"[k]}
+ // something bought that sits inside another part, like a screw, would be hidden: show what is around it see-through
+ for(const p of list)if(kind[p.id])for(const q of list)if(q!==p){const in_=p.box.map((r,k)=>Math.max(0,Math.min(r[1],q.box[k][1])-Math.max(r[0],q.box[k][0]))/(r[1]-r[0])).reduce((a,b)=>a*b,1),big=v=>v.size.reduce((a,b)=>a*b,1);if(in_>.15&&big(q)>4*big(p))q.clear=true}
+ X={parts:list,moves:[]};done=[]}
+function price(o,n){const s=el("b");if(o.price==null)s.append(el("span","price not read","guess"));else{const t=(n.many>1?`${n.many} × `:"")+cash(o.price);s.append(o.price_from==="guess"?el("span",t+" guess","guess"):t)}return s}
+function headline(o,n){const d=el("span",null,"top");d.append(el("span",Cap(o.name)),price(o,n));return d}
+function draw_(){S=shopSums(D,map,now);if(gl&&S.J.S.boxes.length){shape();dress();soon()}
+ const F=$("#fits ul");F.replaceChildren(...S.rows.map(r=>{const l=el("li",null,r.state==="no"?"bad":"");l.append(el("span",Cap(r.say)),el("span",verdict(r,U)));return l}));$("#fits").hidden=!S.rows.length;
+ $("#needs").replaceChildren(...D.needs.map(n=>{const s=el("section");s.id="need-"+n.id;s.append(el("h2",Cap(n.name)));if(n.say)s.append(el("p",Cap(n.say),"s"));
+  const o=n.options.find(o=>o.name===now[n.name]),box=el("div",null,"on");
+  if(o){box.append(headline(o,n));if(o.where)box.append(el("p","Where: "+o.where,"s"));if(o.name===n.pick&&n.because)box.append(el("p",n.because));else if(o.good)box.append(el("p","Good for: "+o.good));if(o.leave&&o.name!==n.pick)box.append(el("p","Why it wasn’t the pick: "+o.leave));if(o.watch)box.append(el("p","Watch: "+o.watch));if(o.upgrade)box.append(el("p","What it adds: "+o.upgrade));
+   for(const r of bad(n,S.rows))box.append(el("p",`${Cap(r.say)}? ${Cap(verdict(r,U))}`,r.state==="no"?"bad":""));
+   if(o.check.length){box.append(el("p","Before it goes in the cart","s"));for(const c of o.check){const L=el("label"),i=el("input");i.type="checkbox";i.checked=!!ticks[o.name+c];i.onchange=()=>{ticks[o.name+c]=i.checked;keep()};L.append(i,el("span",Cap(c)));box.append(L)}}}
+  else{box.append(el("p","Nothing today","top"));box.append(el("p",!n.pick&&n.because||(n.options.length?"It can wait until you’re sure.":"Not seen on the shelf yet. A photo of the right aisle would help.")))}
+  s.append(box);const rest=n.options.filter(x=>x!==o);
+  if(rest.length||o){s.append(btn(shown[n.name]?"Hide the others":rest.length?`See ${rest.length} other${rest.length>1?"s":""}, or skip it`:"Skip it for now",()=>{shown[n.name]=!shown[n.name];draw_()},"more"));if(shown[n.name]){
+   rest.map(x=>{const T=shopSums(D,map,{...now,[n.name]:x.name});return{x,b:bad(n,T.rows)}}).sort((p,q)=>p.b.some(r=>r.state==="no")-q.b.some(r=>r.state==="no")).forEach(({x,b})=>{const B=btn("",()=>set(n,x.name),"other");B.append(headline(x,n));
+    if(o?.price!=null&&x.price!=null){const d=(x.price-o.price)*n.many;if(Math.abs(d)>.004)B.append(el("span",`${cash(Math.abs(d))} ${d>0?"more":"less"}${x.upgrade?`. What it adds: ${x.upgrade}`:""}`,"s"))}
+    if(x.name===n.pick)B.append(el("span","Claude’s pick","s"));else if(x.leave)B.append(el("span",Cap(x.leave),"s"));
+    for(const r of b)B.append(el("span",`${Cap(r.say)}? ${Cap(verdict(r,U))}`,r.state==="no"?"bad":"s"));s.append(B)});
+   if(o){const B=btn("Nothing today",()=>set(n,""),"other");s.append(B)}}}return s}));
+ const c=S.cost,over=D.budget!=null&&c.total>D.budget+1e-9,no=S.rows.filter(r=>r.state==="no").length;
+ $("#sum").textContent=`${c.unread.length?"At least ":""}${cash(c.total)}`;
+ $("#left").textContent=[c.unread.length?`${c.unread.length} price${c.unread.length>1?"s":""} not read`:"",D.budget==null?"before tax":over?`${cash(c.total-D.budget)} over ${cash(D.budget)}`:`${c.unread.length?"at most ":""}${cash(D.budget-c.total)} left before tax`,no?`${no} thing${no>1?"s don’t":" doesn’t"} fit`:""].filter(Boolean).join(" · ")}
+// what is wrong or not known, for the sizes this need changes
+function bad(n,rows){const mine=new Set(n.options.flatMap(o=>Object.keys(o.set)));return rows.filter(r=>r.state!=="yes"&&[...mine].some(k=>r.up.has(k)))}
+function set(n,name){now[n.name]=name;shown[n.name]=false;draw_();keep();$("#need-"+n.id).scrollIntoView({block:"start"})}
+function list(){return[`My list for ${D.title}:`,...D.needs.map(n=>{const o=n.options.find(o=>o.name===now[n.name]);return`- ${n.name}: ${o?`${n.many>1?n.many+" x ":""}${o.name}, ${o.price==null?"price not read":cash(o.price)+(n.many>1?" each":"")}${o.name===n.pick?"":" (I changed this)"}`:"nothing today"}`}),`Total ${$("#sum").textContent}, ${$("#left").textContent}.`].join("\n")}
+$("#copy").onclick=async e=>{const t=list(),b=e.currentTarget;try{await navigator.clipboard.writeText(t);b.textContent="Copied";setTimeout(()=>b.textContent="Copy my list",1800)}catch{const p=$("#plain");p.hidden=false;p.value=t;p.focus();p.select()}};
+const KEY="shop:"+D.key,state=()=>({now,ticks});
+function keep(){try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}}
+function back(d){if(!d?.now)return;for(const n of D.needs)if(d.now[n.name]===""||n.options.some(o=>o.name===d.now[n.name]))now[n.name]=d.now[n.name];ticks=d.ticks||{};draw_()}
+$("#title").textContent=D.title;$("#about").textContent=[D.store,D.budget!=null?`budget ${cash(D.budget)}`:""].filter(Boolean).join(" · ");
+$("#end").textContent="Prices and label sizes were read from your photos, so check the tag. A dashed box is a guess. The limits are what the labels say; they don’t show that the finished thing is strong enough.";
+for(const w of D.danger){const d=el("div",null,"warn");d.append(el("b","Watch out: "),w);$("#warn").append(d)}
+if(gl)try{start()}catch(e){console.error(e);gl=null}
+draw_();if(!gl||!S.J.S.boxes.length){$("#view").hidden=true;if(innerWidth>=860)$("#page").style.display="block"}else new ResizeObserver(soon).observe(cv);
+cv.addEventListener("webglcontextlost",e=>e.preventDefault());cv.addEventListener("webglcontextrestored",()=>{parts=[];start();draw_()});
+try{back(JSON.parse(localStorage.getItem(KEY)))}catch{}
+try{const h=window.claude?.hot;h?.snapshot?.(state);h?.ready?.(back)}catch{}
+</script></body></html>

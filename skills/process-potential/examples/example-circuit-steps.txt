@@ -1,0 +1,11 @@
+idea: Card switch
+title: A light that comes on when a card is pulled
+say: A clothespin squeezes two bits of foil together. A card keeps them apart until you pull it.
+need: kitchen foil, electrical tape, glue, double-sided tape, wire strippers or a craft knife, a multimeter if you have one, two AA batteries kept out until step 7
+step board, battery box: Stick the empty battery box to the board, with its two wires pointing right.
+step clothespin switch: Wrap a strip of foil round each jaw and tape it on the outside, so bare foil faces bare foil. Glue the lower half down.
+step red wire, blue wire: Strip both ends of each wire. Tape the red one flat against the foil on the top jaw, and the blue one against the lower jaw. Check: the bare ends don't touch each other.
+step resistor, short wire: Twist the blue wire and one leg of the resistor together, and the short wire to its other leg. Tape both joints.
+step light, black wire: Join the short wire to the light's long leg, and the black wire from the battery box to its short leg. Tape both joints so the legs can't touch.
+step card: Check the path with a meter while the batteries are still out: it should beep across the two jaws. Then slide the card in. The beep should stop.
+step Pull the card: Put the batteries in and pull the card. The light should come on, and go off when the card goes back. If it stays dark, take the batteries out and turn the light round.

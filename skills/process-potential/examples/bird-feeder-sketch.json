@@ -1,0 +1,16 @@
+{
+ "title": "Tray bird feeder", "units": "cm", "depth": "sketch",
+ "for": "A flat tray that hangs from a branch. Made up, to show how little a sketch needs.",
+ "sizes": {
+  "wide": {"name": "tray width", "v": 25, "from": "chosen", "why": "as wide as a dinner plate"},
+  "rope": {"name": "rope length", "v": 40, "from": "guess", "how": "hold a string from the branch and see"}
+ },
+ "parts": [
+  {"id": "tray", "at": [0, 0, 0], "size": ["wide", "wide", 2], "material": "wood"},
+  {"id": "rope_line", "name": "rope", "shape": "cylinder", "at": ["wide/2 - 0.5", "wide/2 - 0.5", "tray.top"], "size": [1, 1, "rope"], "material": "rope"}
+ ],
+ "not_drawn": ["the branch, and how the rope is tied to it"],
+ "walk": [
+  {"role": "use", "who": "a bird landing on one edge", "do": "Land on the tray", "look": ["tray"], "from": "front above", "sizes": ["wide"], "ask": "With one rope in the middle, what stops the tray tipping?"}
+ ]
+}

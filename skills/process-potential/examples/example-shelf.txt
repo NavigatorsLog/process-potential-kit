@@ -1,0 +1,32 @@
+# A made-up shelf. The maker had a rough list, $45, and one photo of the aisle.
+store: Made-up hardware store
+budget: $45
+
+need board: parts shelf board ; what the pots stand on
+need brackets: x 2 ; parts bracket left, bracket right ; carry the board to the wall
+need water protection: the pots will drip
+need screws into the studs: x 1 ; the 1 1/4 in ones at home are too short for this
+
+see 1 x 8 pine, 4 ft: for board ; $12.98 ; set board deep = 7.25 in, board thick = 0.75 in ; made of pine wood ; color #d9b27c ; good for: easy to cut and drill ; where: top shelf, second from the left ; check: sight along it, and leave it if it bows ; check: the store may cut it to 40 3/4 in for you
+see 1 x 10 pine, 4 ft: for board ; $17.48 ; set board deep = 9.25 in, board thick = 0.75 in ; made of pine wood ; color #d9b27c ; where: top shelf, far left
+see MDF shelf board: for board ; $7.98 ; set board deep = 8 in, board thick = 0.75 in ; made of wood fibre board ; color #b9a88c ; watch: swells when it gets wet ; leave: its label says dry use only, and pots drip
+see white melamine shelf, 3 ft: for board ; $9.48 ; set board deep = 11.75 in, board thick = 0.625 in ; made of melamine ; color #f2f1ec ; leave: 5 in too short for the alcove as well
+see birch plywood, 2 x 4 ft: for board ; set board deep = 8.5 in, board thick = 0.47 in ; made of birch plywood ; color #e2c391 ; upgrade: enough for two shelves, ripped to 8 1/2 in ; watch: thinner, so it bends more
+
+see heavy duty bracket: for brackets ; $6.48 ; set bracket load = 250 lb, bracket out = 6 in, bracket down = 8 in ; made of steel ; watch: that limit is only for screws into studs ; where: middle shelf, centre ; check: the pack says 250 lb per pair ; check: see if screws are in the pack
+see grey utility bracket: for brackets ; $1.98 ; set bracket load = 50 lb, bracket out = 5 in, bracket down = 6 in ; made of steel ; color #cfd3d6
+see scroll bracket: for brackets ; $4.98 ; set bracket load = 40 lb, bracket out = 6 in, bracket down = 8 in ; made of iron ; color #2b2b2b ; leave: the prettiest, for something lighter
+see wood corbel: for brackets ; $11.98 ; set bracket out = 7 in, bracket down = 10 in ; made of wood ; color #8a5a2b
+
+see spar urethane, 8 oz: for water protection ; $11.48 ; good for: made for wood that gets wet ; where: bottom shelf, centre ; check: thin coats on every side, cut ends too
+see water-based clear satin, 8 oz: for water protection ; $9.98 ; good for: less smell, dries in 2 hours ; leave: the label says interior only
+
+pick board: 1 x 8 pine, 4 ft ; Really 7 1/4 in deep, so it clears your 9 in. The 1 x 10 doesn't.
+pick brackets: heavy duty bracket ; The only pair here with a printed limit above your 60 lb.
+pick water protection: spar urethane, 8 oz ; The one here meant for wood that gets wet.
+pick screws into the studs: nothing ; Not in this photo. Take one of the screw aisle once you know the bracket's hole size.
+
+size bracket load = 0 guess
+check your pots stay under the bracket label's limit (lb): pots <= bracket load
+draw bracket left: wall bracket
+draw bracket right: wall bracket

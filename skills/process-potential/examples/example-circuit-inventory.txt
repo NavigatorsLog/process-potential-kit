@@ -1,0 +1,7 @@
+have scrap board: 1 ; made of plywood ; size 200 x 110 x 6 measured +/- 1 ; weight 85 g guess ; good for: something to fix the rest to ; watch: splinters on the edges ; photo 1
+have toy battery box: 1 ; made of plastic, holds two AA batteries ; size 60 x 32 x 16 measured +/- 1 ; weight 60 g guess ; good for: 3 volts with its own two wires ; watch: white crust means an old battery leaked, so leave that one alone ; photo 1
+have red light: 3 ; made of an LED, a tiny light with a long and a short leg ; size 5 x 5 x 9 scaled +/- 1 ; weight 1 g guess ; good for: shows when the path is joined ; watch: works one way round only, and burns out without a resistor ; photo 2
+have resistor: 5 ; made of 100 ohm, brown black brown ; size 7 x 3 x 3 scaled +/- 1 ; weight 1 g guess ; good for: keeps the light from taking too much ; watch: read the stripes, or check it with a meter ; photo 2
+have clothespin: 6 ; made of wood and a steel spring ; size 72 x 10 x 14 scaled +/- 3 ; weight 7 g guess ; good for: a spring that always squeezes shut ; watch: the foil has to stay put inside the jaws ; photo 1
+have playing card: 10 ; made of coated paper ; size 60 x 40 x 0.5 guess +/- 5 ; weight 1 g guess ; good for: electricity can't get through it ; watch: goes soft when damp ; photo 1
+have toy wire: about 60 cm ; made of thin copper strands in plastic ; size not known ; weight 2 g guess ; good for: bends easily ; watch: thin strands snap if the knife goes too deep ; photo 2

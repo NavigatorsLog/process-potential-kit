@@ -1,0 +1,42 @@
+{
+ "title": "Book swap box", "version": "2", "units": "mm", "depth": "make it",
+ "for": "A small box on a post where neighbours leave and take books. Made up, to show the format.",
+ "sizes": {
+  "row_high": {"name": "bottom row height", "v": 195, "from": "chosen", "why": "splits the box into two even rows"},
+  "inside_w": {"name": "inside width", "v": 400, "from": "chosen", "why": "about 14 books in a row", "show": "front: side_l.right to side_r.left"},
+  "inside_d": {"name": "inside depth", "v": 300, "from": "chosen", "why": "tall picture books, lying down"},
+  "tall": {"name": "box height", "v": 420, "from": "chosen", "why": "two rows", "show": "front: floor.bottom to roof.bottom"},
+  "board": {"name": "board thickness", "v": 18, "from": "printed", "why": "label on the plywood"},
+  "door_t": {"name": "door thickness", "v": 6, "from": "printed", "why": "label on the clear sheet"},
+  "door_h": {"name": "door height", "v": "tall - 6"},
+  "floor_up": {"name": "floor above ground", "v": null, "from": "undecided", "range": [750, 1000], "who": "you", "how": "tape a box to a wall and reach in, standing and sitting", "show": "side: post.bottom to floor.bottom"},
+  "in_ground": {"name": "post in the ground", "v": 600, "from": "guess", "range": [500, 900], "how": "ask a local fence builder about soil and frost"},
+  "paperback": {"name": "paperback height", "v": 180, "from": "measured", "why": "tallest of ten paperbacks"},
+  "biggest_book": {"v": 330, "from": "measured", "why": "tallest book on the shelf at home, spine, with a tape"}
+ },
+ "not_drawn": ["screws and hinges", "how the box is fixed to the top of the post"],
+ "parts": [
+  {"id": "post", "at": ["inside_w/2 + board - 44.5", "inside_d/2 - 44.5", 0], "size": [89, 89, "floor_up"], "material": "treated post", "get": "buy", "color": "#a89a78"},
+  {"id": "floor", "at": [0, 0, "floor_up"], "size": ["inside_w + 2*board", "inside_d + board", "board"], "material": "outdoor plywood"},
+  {"id": "side_l", "name": "left side", "at": [0, 0, "floor.top"], "size": ["board", "inside_d + board", "tall - board"], "material": "outdoor plywood"},
+  {"id": "side_r", "name": "right side", "at": ["board + inside_w", 0, "floor.top"], "size": ["board", "inside_d + board", "tall - board"], "material": "outdoor plywood"},
+  {"id": "back", "at": ["board", "inside_d", "floor.top"], "size": ["inside_w", "board", "tall - board"], "material": "outdoor plywood"},
+  {"id": "shelf", "at": ["board + 1", 20, "floor.top + row_high"], "size": ["inside_w - 2", "inside_d - 20", "board"], "material": "outdoor plywood", "color": "#e0c795", "held_by": "two cleats"},
+  {"id": "roof", "at": [-40, -60, "side_l.top"], "size": ["inside_w + 2*board + 80", "inside_d + board + 90", "board"], "material": "outdoor plywood", "color": "#5d7a6b"},
+  {"id": "door", "at": [2, "-door_t", "floor.bottom + 3"], "size": ["inside_w + 2*board - 4", "door_t", "door_h"], "material": "clear plastic sheet", "clear": true, "color": "#7fb2c9"}
+ ],
+ "checks": [
+  {"say": "the shelf slides in", "test": "inside_w - shelf.w >= 2", "why": "a shelf cut to the exact width jams, and wood swells when damp"},
+  {"say": "the biggest book fits lying down", "test": "biggest_book <= inside_w", "why": "picture books are the point of the box"},
+  {"say": "the biggest book stands on the bottom row", "test": "biggest_book <= shelf.bottom - floor.top", "why": "books kept upright are easier to browse and dry better"},
+  {"say": "a paperback stands on the top row", "test": "paperback <= roof.bottom - shelf.top", "why": "paperbacks are most of what gets swapped"},
+  {"say": "the door clears the roof", "test": "roof.bottom - door.top >= 2", "why": "the door rubs or sticks without a gap"},
+  {"say": "a seated person can reach the shelf", "test": "shelf.top <= 1200", "why": "someone in a wheelchair should reach it too. 1200 is just under the 48 in (1220 mm) high reach limit in the US ADA standards, section 308"}
+ ],
+ "walk": [
+  {"role": "make", "who": "you, putting it together", "do": "Slide the shelf in from the front", "look": ["shelf", "side_l", "side_r"], "hide": ["door", "roof"], "move": {"shelf": [0, -260, 0]}, "from": "front left above", "sizes": ["inside_w", "board"], "ask": "What holds the shelf up, and can you still reach the screws once the back is on?"},
+  {"role": "use", "who": "a neighbour with a bag in one hand", "do": "Open the door and take a book", "look": ["door", "shelf"], "turn": {"part": "door", "axis": "z", "at": [2, 0, 0], "deg": -100}, "person": {"at": [800, -380], "tall": 1700}, "from": "front above", "sizes": ["floor_up", "door_h"], "ask": "Does the door stay open by itself, and where does it swing if the wind takes it?"},
+  {"role": "care", "who": "you, on a wet day", "do": "Look for water inside", "look": ["roof", "back", "door"], "from": "back right above", "sizes": ["board"], "ask": "Where does rain run off this flat roof, and what does it reach first?"},
+  {"role": "wrong", "who": "someone leaning on it", "do": "Push the box sideways", "look": ["post", "floor"], "from": "front below", "sizes": ["in_ground", "floor_up"], "ask": "What stops the post rocking, and how is the box fixed to the top of it?"}
+ ]
+}

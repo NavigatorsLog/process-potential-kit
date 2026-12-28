@@ -1,0 +1,14 @@
+{
+  "name": "navigators-log",
+  "description": "Process Potential, from Navigator's Log",
+  "owner": {
+    "name": "Navigator's Log"
+  },
+  "plugins": [
+    {
+      "name": "process-potential-kit",
+      "source": "./",
+      "description": "The full Process Potential kit, with its own tools. Show Claude your parts and tell it your idea. Get 3D mockups you can play with, steps in pictures, and a plan you can build from."
+    }
+  ]
+}

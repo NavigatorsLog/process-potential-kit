@@ -1,0 +1,33 @@
+{"title": "A light that comes on when a card is pulled", "look": "clear",
+ "looks": {
+  "scrap board": {"color": "#c9a26b"}, "toy battery box": {"color": "#2e3b44"},
+  "red light": {"shape": "cylinder", "color": "#e0392b"}, "resistor": {"shape": "cylinder", "axis": "x", "color": "#d9c08a"},
+  "playing card": {"color": "#f4f1ea"}, "clothespin": {"color": "#d8b27a"}},
+ "ideas": [
+  {"name": "Card switch", "say": "A clothespin wants to squeeze two bits of foil together. A card keeps them apart. Pull the card and the light comes on.",
+   "risk": "The foil may tear or slide off the jaws, so the two sides don't meet.",
+   "try": "Wrap foil round each jaw and let the clothespin close. Do the two bits of foil press flat together, all the way across?",
+   "warn": ["Take the batteries out before you change any wire."],
+   "use": {
+    "rest": "The card sits between the jaws, so the path has a gap and the light is off.",
+    "start": "Pull the card out by its end.",
+    "run": "The clothespin's spring holds the foil together, and the light stays on.",
+    "end": "Put the card back, or take the batteries out.",
+    "reset": "Squeeze the clothespin open and slide the card in."},
+   "flows": [
+    {"name": "Electricity", "kind": "electric", "after": "Pull the card", "from": "two AA batteries, 3 volts", "say": "It goes round the loop from plus to minus, through the foil, the resistor and the light.", "off": "the card, which keeps the two bits of foil apart",
+     "path": [[70, 36, 14], [128, 85, 19], [128, 85, 8], [120, 27.5, 8.5], [127, 27.5, 8.5], [160, 27.5, 9], [165, 27.5, 9], [70, 16, 14], [70, 36, 14]]},
+    {"name": "Spring squeezes", "kind": "spring", "path": [[128, 85, 42], [128, 85, 21]], "from": "the clothespin's steel spring", "say": "It presses the two bits of foil together all the time."}],
+   "parts": [
+    {"use": "scrap board", "name": "board", "at": [0, 0, 0], "held_by": "its own weight on the table"},
+    {"use": "toy battery box", "name": "battery box", "at": [10, 10, 6], "held_by": "double-sided tape"},
+    {"use": "clothespin", "name": "clothespin switch", "at": [62, 80, 6], "does": "Joins the path when nothing is between its jaws", "held_by": "glue under the lower half only, so the top can move"},
+    {"use": "playing card", "name": "card", "size": [60, 40, 0.5], "at": [118, 65, 13], "into": ["clothespin switch"], "does": "Keeps the two bits of foil apart, so the light stays off", "held_by": "the squeeze of the clothespin"},
+    {"use": "resistor", "name": "resistor", "at": [120, 26, 7], "does": "Keeps the light from taking too much electricity. Without it the light can burn out", "held_by": "its own legs, twisted to the wires and taped"},
+    {"use": "red light", "name": "light", "at": [160, 25, 6], "held_by": "a dab of glue"},
+    {"use": "toy wire", "name": "red wire", "shape": "line", "from": [70, 36, 14], "to": [128, 85, 19], "thick": 2, "color": "#d6402f", "count": 0, "held_by": "tape over the foil on the top jaw"},
+    {"use": "toy wire", "name": "blue wire", "shape": "line", "from": [128, 85, 8], "to": [120, 27.5, 8.5], "thick": 2, "color": "#2c6bb3", "count": 0, "held_by": "tape over the foil on the lower jaw"},
+    {"use": "toy wire", "name": "short wire", "shape": "line", "from": [127, 27.5, 8.5], "to": [160, 27.5, 9], "thick": 2, "color": "#2c6bb3", "count": 0, "held_by": "a twist and tape at each end"},
+    {"use": "toy wire", "name": "black wire", "shape": "line", "from": [165, 27.5, 9], "to": [70, 16, 14], "thick": 2, "color": "#22282c", "count": 0, "held_by": "a twist and tape at the light's short leg"}],
+   "moves": [{"name": "Pull the card", "parts": ["card"], "slide": [75, 0, 0], "feel": "smooth"}],
+   "view": {"turn": -28, "tip": 42}}]}

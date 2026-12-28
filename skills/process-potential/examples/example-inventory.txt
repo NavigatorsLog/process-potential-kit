@@ -1,0 +1,13 @@
+A made-up kitchen drawer. Photos 1 to 3 had a sheet of letter paper in the middle, so those sizes are scaled from it. The rest are guesses.
+
+have jam jar: 2 ; made of glass ; size 78 x 78 x 105 scaled +/- 5 ; weight 210 g guess ; good for: heavy steady base, holds water ; watch: breaks, and hot water can crack it ; photo 1
+have wooden ruler: 1 ; made of wood ; size 310 x 28 x 3 printed ; weight 22 g guess ; good for: long light arm, marks already on it ; watch: bends if loaded in the middle ; photo 1
+have cotton reel: 3 ; made of wood ; size 32 x 32 x 40 scaled +/- 3 ; weight 18 g guess ; good for: ready-made axle hole ; watch: hole may be too loose for thin wire ; photo 2
+have wood block: 4 ; made of pine wood ; size 90 x 45 x 45 measured +/- 1 ; weight 85 g guess ; good for: takes screws and glue ; watch: splits near the ends, drill first ; photo 2
+have steel washer: about 25 ; made of steel ; size 30 x 30 x 2 scaled +/- 1 ; weight 9 g guess ; good for: small steps of weight ; watch: slides off a tilted arm unless tied ; photo 3
+have clothespin: 12 ; made of wood and a steel spring ; size 72 x 10 x 14 scaled +/- 4 ; weight 4 g guess ; good for: gripping string or card ; watch: weak grip when wet ; photo 3
+have coat hanger wire: about 5 ; made of steel wire ; size 400 x 2 x 2 guess +/- 20 ; weight 28 g guess ; good for: axles and hooks, bends by hand ; watch: cut ends are sharp ; photo 4
+have tea light tin: 6 ; made of thin aluminium ; size 38 x 38 x 16 guess +/- 2 ; weight 1 g guess ; good for: little cup ; watch: dents easily ; photo 4
+have old phone charger: 1 ; made of plastic ; size not known ; weight not known ; good for: nothing here ; danger: it plugs into the wall, keep it shut ; photo 5
+have mug: 1 ; made of ceramic ; size 85 x 85 x 95 measured +/- 1 ; weight 340 g measured ; good for: the tea ; watch: hot when full ; photo 4
+have cotton string: 1 ball ; made of cotton ; size not known ; weight 1 g guess ; good for: light pulls ; watch: stretches when wet ; photo 3

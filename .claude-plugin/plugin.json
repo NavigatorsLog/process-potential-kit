@@ -1,0 +1,22 @@
+{
+  "name": "process-potential-kit",
+  "displayName": "Process Potential Kit",
+  "version": "7.3.0",
+  "description": "The full Process Potential kit, with its own tools. Show Claude your parts and tell it your idea. Get 3D mockups you can play with, steps in pictures, and a plan you can build from.",
+  "author": {
+    "name": "Navigator's Log",
+    "url": "https://github.com/NavigatorsLog"
+  },
+  "homepage": "https://github.com/NavigatorsLog/process-potential-kit",
+  "repository": "https://github.com/NavigatorsLog/process-potential-kit",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "maker",
+    "diy",
+    "inventor",
+    "prototype",
+    "3d-mockup",
+    "workshop",
+    "build-plan"
+  ]
+}
