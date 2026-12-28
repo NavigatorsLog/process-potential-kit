@@ -1,6 +1,6 @@
 # Terms of use
 
-DRAFT of 28 December 2026. "We" means Navigator's Log, which makes Process Potential. These terms cover the Process Potential plugin and its files. By using the plugin you agree to them. If you don't agree, please don't use it.
+Version of 28 December 2026. "We" means Navigator's Log, which makes Process Potential. These terms cover the Process Potential plugin and its files. By using the plugin you agree to them. If you don't agree, please don't use it.
 
 ## 1. Who can use it
 

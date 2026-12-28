@@ -1,6 +1,6 @@
 # Privacy note
 
-DRAFT of 28 December 2026. Covers the Process Potential plugin, made by Navigator's Log.
+Version of 28 December 2026. Covers the Process Potential plugin, made by Navigator's Log.
 
 **What we collect:** nothing. The plugin has no account, tracking or analytics. It doesn't send your photos, chats or files to Navigator's Log, and we can't see them. GitHub shows us totals, such as how many times this page was visited.
 
